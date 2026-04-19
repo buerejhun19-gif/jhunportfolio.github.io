@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photography - Jhun Buere</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="blog3.css">
+</head>
+<body>
+    <!-- Minimal Header -->
+    <header class="minimal-header">
+        <nav class="minimal-nav">
+            <a href="web.html#Blog" class="back-link">
+                <i class="arrow-left"></i>
+                <span>Back to Blog</span>
+            </a>
+            <div class="nav-logo">
+                <span class="logo-text">JB</span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <span class="section-label">Visual Stories</span>
+            <h1 class="hero-title">Photography</h1>
+            <div class="hero-line"></div>
+            <p class="hero-subtitle">Capturing moments through the lens</p>
+        </div>
+    </section>
+
+    <!-- Gallery Content -->
+    <main class="gallery-wrapper">
+        <div class="gallery-grid">
+            <a href="../image/mao.jpg" class="gallery-item" data-lightbox="gallery">
+                <img src="../image/mao.jpg" alt="Mao">
+                <span class="gallery-caption">Mao</span>
+            </a>
+            <a href="../image/mao (2).jpg" class="gallery-item" data-lightbox="gallery">
+                <img src="../image/mao (2).jpg" alt="Mao Again">
+                <span class="gallery-caption">Mao Again</span>
+            </a>
+            <a href="../image/tumal.jpg" class="gallery-item" data-lightbox="gallery">
+                <img src="../image/tumal.jpg" alt="Tumal">
+                <span class="gallery-caption">Tumal</span>
+            </a>
+            <a href="../image/Secured.jpg" class="gallery-item" data-lightbox="gallery">
+                <img src="../image/Secured.jpg" alt="Security Plus">
+                <span class="gallery-caption">Security +</span>
+            </a>
+            <a href="../image/Star mo.jpg" class="gallery-item" data-lightbox="gallery">
+                <img src="../image/Star mo.jpg" alt="Star ni Mo">
+                <span class="gallery-caption">Star ni Mo</span>
+            </a>
+            <a href="../image/cart.jpg" class="gallery-item" data-lightbox="gallery">
+                <img src="../image/cart.jpg" alt="Cart">
+                <span class="gallery-caption">Cart?</span>
+            </a>
+            <a href="../image/cul tricy.jpg" class="gallery-item" data-lightbox="gallery">
+                <img src="../image/cul tricy.jpg" alt="Cul Tricy">
+                <span class="gallery-caption">Cul Tricy</span>
+            </a>
+            <a href="../image/CCT.jpg" class="gallery-item" data-lightbox="gallery">
+                <img src="../image/CCT.jpg" alt="CCT">
+                <span class="gallery-caption">CCT</span>
+            </a>
+            <a href="../image/OCT.jpg" class="gallery-item" data-lightbox="gallery">
+                <img src="../image/OCT.jpg" alt="OCT CC">
+                <span class="gallery-caption">OCT CC</span>
+            </a>
+            <a href="../image/RAINY DAY.jpg" class="gallery-item" data-lightbox="gallery">
+                <img src="../image/RAINY DAY.jpg" alt="Rainy Day">
+                <span class="gallery-caption">Cuddle Weather</span>
+            </a>
+            <a href="../image/abandoned.jpg" class="gallery-item" data-lightbox="gallery">
+                <img src="../image/abandoned.jpg" alt="Abandoned">
+                <span class="gallery-caption">Abandoned</span>
+            </a>
+            <a href="../image/Along street.jpg" class="gallery-item" data-lightbox="gallery">
+                <img src="../image/Along street.jpg" alt="Along the Street">
+                <span class="gallery-caption">Along the Street</span>
+            </a>
+        </div>
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="minimal-footer">
+        <div class="footer-content">
+            <p class="footer-text">&copy; 2024 <span class="brand">Jhun Buere</span>. Crafted with care.</p>
+            <a href="web.html#Blog" class="footer-link">View All Stories</a>
+        </div>
+    </footer>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="lightbox">
+        <span class="lightbox-close">&times;</span>
+        <span class="lightbox-prev">&#10094;</span>
+        <span class="lightbox-next">&#10095;</span>
+        <div class="lightbox-content">
+            <img id="lightbox-img" src="" alt="">
+        </div>
+        <div class="lightbox-caption" id="lightbox-caption"></div>
+    </div>
+
+    <script>
+        // Lightbox functionality
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxCaption = document.getElementById('lightbox-caption');
+        const lightboxClose = document.querySelector('.lightbox-close');
+        const lightboxPrev = document.querySelector('.lightbox-prev');
+        const lightboxNext = document.querySelector('.lightbox-next');
+
+        let currentGroup = [];
+        let currentIndex = 0;
+
+        // Get all lightbox triggers
+        const lightboxTriggers = document.querySelectorAll('[data-lightbox]');
+
+        lightboxTriggers.forEach((trigger, index) => {
+            trigger.addEventListener('click', (e) => {
+                e.preventDefault();
+                const group = trigger.getAttribute('data-lightbox');
+                currentGroup = Array.from(document.querySelectorAll(`[data-lightbox="${group}"]`));
+                currentIndex = currentGroup.indexOf(trigger);
+                showLightbox();
+            });
+        });
+
+        function showLightbox() {
+            const currentItem = currentGroup[currentIndex];
+            const img = currentItem.querySelector('img');
+            lightboxImg.src = currentItem.getAttribute('href');
+            lightboxCaption.textContent = img.alt;
+            lightbox.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function hideLightbox() {
+            lightbox.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function showPrev() {
+            currentIndex = (currentIndex - 1 + currentGroup.length) % currentGroup.length;
+            showLightbox();
+        }
+
+        function showNext() {
+            currentIndex = (currentIndex + 1) % currentGroup.length;
+            showLightbox();
+        }
+
+        lightboxClose.addEventListener('click', hideLightbox);
+        lightboxPrev.addEventListener('click', showPrev);
+        lightboxNext.addEventListener('click', showNext);
+
+        // Close on background click
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) {
+                hideLightbox();
+            }
+        });
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (lightbox.style.display === 'flex') {
+                if (e.key === 'Escape') hideLightbox();
+                if (e.key === 'ArrowLeft') showPrev();
+                if (e.key === 'ArrowRight') showNext();
+            }
+        });
+    </script>
+
+</body>
+</html>

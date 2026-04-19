@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Graphic Design - Jhun Buere</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="blog2.css">
+</head>
+<body>
+    <!-- Minimal Header -->
+    <header class="minimal-header">
+        <nav class="minimal-nav">
+            <a href="web.html#Blog" class="back-link">
+                <i class="arrow-left"></i>
+                <span>Back to Blog</span>
+            </a>
+            <div class="nav-logo">
+                <span class="logo-text">JB</span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <span class="section-label">Creative Works</span>
+            <h1 class="hero-title">Graphic Design</h1>
+            <div class="hero-line"></div>
+            <p class="hero-subtitle">Digital art and visual explorations</p>
+        </div>
+    </section>
+
+    <!-- Gallery Content -->
+    <main class="gallery-wrapper">
+        <div class="gallery-grid">
+            <a href="../image/CURSED-MEDUSA.jpg" class="gallery-item" data-lightbox="gallery">
+                <img src="../image/CURSED-MEDUSA.jpg" alt="Cursed Medusa Artwork">
+                <span class="gallery-caption">Cursed Medusa</span>
+            </a>
+            <a href="../image/FALLEN_V3.jpg" class="gallery-item" data-lightbox="gallery">
+                <img src="../image/FALLEN_V3.jpg" alt="Fallen Invert Artwork">
+                <span class="gallery-caption">Fallen Invert</span>
+            </a>
+            <a href="../image/FALLEN.jpg" class="gallery-item" data-lightbox="gallery">
+                <img src="../image/FALLEN.jpg" alt="Fallen Artwork">
+                <span class="gallery-caption">Fallen</span>
+            </a>
+            <a href="../image/in-Death-there-is-Freedom.jpg" class="gallery-item" data-lightbox="gallery">
+                <img src="../image/in-Death-there-is-Freedom.jpg" alt="In Death There's Freedom Artwork">
+                <span class="gallery-caption">In Death There's Freedom</span>
+            </a>
+            <a href="../image/BUTTERFLY_v2.jpg" class="gallery-item" data-lightbox="gallery">
+                <img src="../image/BUTTERFLY_v2.jpg" alt="Butterfly Artwork v2">
+                <span class="gallery-caption">Butterfly v.2</span>
+            </a>
+            <a href="../image/HELP-I'M-LOST.jpg" class="gallery-item" data-lightbox="gallery">
+                <img src="../image/HELP-I'M-LOST.jpg" alt="Help I'm Lost Artwork">
+                <span class="gallery-caption">Help I'm Lost</span>
+            </a>
+            <a href="../image/BUTTERFLY_BETA.jpg" class="gallery-item" data-lightbox="gallery">
+                <img src="../image/BUTTERFLY_BETA.jpg" alt="Butterfly Beta Artwork">
+                <span class="gallery-caption">Butterfly</span>
+            </a>
+            <a href="../image/BUTTERFLY_v1.jpg" class="gallery-item" data-lightbox="gallery">
+                <img src="../image/BUTTERFLY_v1.jpg" alt="Butterfly Artwork v1">
+                <span class="gallery-caption">Butterfly v1</span>
+            </a>
+        </div>
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="minimal-footer">
+        <div class="footer-content">
+            <p class="footer-text">&copy; 2024 <span class="brand">Jhun Buere</span>. Crafted with care.</p>
+            <a href="web.html#Blog" class="footer-link">View All Stories</a>
+        </div>
+    </footer>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="lightbox">
+        <span class="lightbox-close">&times;</span>
+        <span class="lightbox-prev">&#10094;</span>
+        <span class="lightbox-next">&#10095;</span>
+        <div class="lightbox-content">
+            <img id="lightbox-img" src="" alt="">
+        </div>
+        <div class="lightbox-caption" id="lightbox-caption"></div>
+    </div>
+
+    <script>
+        // Lightbox functionality
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxCaption = document.getElementById('lightbox-caption');
+        const lightboxClose = document.querySelector('.lightbox-close');
+        const lightboxPrev = document.querySelector('.lightbox-prev');
+        const lightboxNext = document.querySelector('.lightbox-next');
+
+        let currentGroup = [];
+        let currentIndex = 0;
+
+        // Get all lightbox triggers
+        const lightboxTriggers = document.querySelectorAll('[data-lightbox]');
+
+        lightboxTriggers.forEach((trigger, index) => {
+            trigger.addEventListener('click', (e) => {
+                e.preventDefault();
+                const group = trigger.getAttribute('data-lightbox');
+                currentGroup = Array.from(document.querySelectorAll(`[data-lightbox="${group}"]`));
+                currentIndex = currentGroup.indexOf(trigger);
+                showLightbox();
+            });
+        });
+
+        function showLightbox() {
+            const currentItem = currentGroup[currentIndex];
+            const img = currentItem.querySelector('img');
+            lightboxImg.src = currentItem.getAttribute('href');
+            lightboxCaption.textContent = img.alt;
+            lightbox.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function hideLightbox() {
+            lightbox.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function showPrev() {
+            currentIndex = (currentIndex - 1 + currentGroup.length) % currentGroup.length;
+            showLightbox();
+        }
+
+        function showNext() {
+            currentIndex = (currentIndex + 1) % currentGroup.length;
+            showLightbox();
+        }
+
+        lightboxClose.addEventListener('click', hideLightbox);
+        lightboxPrev.addEventListener('click', showPrev);
+        lightboxNext.addEventListener('click', showNext);
+
+        // Close on background click
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) {
+                hideLightbox();
+            }
+        });
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (lightbox.style.display === 'flex') {
+                if (e.key === 'Escape') hideLightbox();
+                if (e.key === 'ArrowLeft') showPrev();
+                if (e.key === 'ArrowRight') showNext();
+            }
+        });
+    </script>
+
+</body>
+</html>
